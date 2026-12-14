@@ -1,0 +1,99 @@
+paths:
+  /logger/requests/log:
+    post:
+      tags: [Logger]
+      summary: Record request logs
+      description: Requires logger.edit permission. Forwards to a configured destination or stores filtered entries locally.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, properties: {origin: {type: object, properties: {identifier: {type: string}, roles: {type: array, items: {type: string}, nullable: true}}}, requests: {type: array, items: {type: object, additionalProperties: true}}}}
+      responses:
+        '200': {description: Logging result}
+        '500': {description: Could not forward to logger destination}
+  /logger/requests/query:
+    post:
+      tags: [Logger]
+      summary: Query recorded requests
+      description: Requires logger.read permission; accepts a query object or an array of query objects.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {oneOf: [{type: object, additionalProperties: true}, {type: array, items: {type: object, additionalProperties: true}}]}
+      responses:
+        '200': {description: Query result or array of results}
+        '500': {description: Could not forward to logger destination}
+  /logger/requests/cleanup:
+    post:
+      tags: [Logger]
+      summary: Clean up recorded requests
+      description: Requires logger.edit permission.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Cleanup result}
+        '500': {description: Could not forward to logger destination}
+  /logger/request/{id}:
+    get:
+      tags: [Logger]
+      summary: Get request details
+      parameters:
+        - {$ref: '#/components/parameters/loggerId'}
+      description: Requires logger.read permission.
+      responses:
+        '200': {description: Request details, including body and query}
+  /logger/setup:
+    get:
+      tags: [Logger]
+      description: Requires logger.read permission.
+      responses:
+        '200': {description: Logger setup}
+    patch:
+      tags: [Logger]
+      description: Requires logger.edit permission.
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated logger setup}
+  /logger/routes:
+    get:
+      tags: [Logger]
+      description: Requires logger.edit permission.
+      responses:
+        '200': {description: Configured logger routes}
+    post:
+      tags: [Logger]
+      description: Requires logger.edit permission.
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Created logger route}
+  /logger/routes/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/loggerId'}
+    patch:
+      tags: [Logger]
+      description: Requires logger.edit permission.
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated logger route}
+    delete:
+      tags: [Logger]
+      description: Requires logger.edit permission.
+      responses:
+        '200': {description: {success: true}}
+components:
+  parameters:
+    loggerId: {in: path, name: id, required: true, schema: {type: string}}
