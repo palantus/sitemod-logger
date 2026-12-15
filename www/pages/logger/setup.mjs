@@ -10,7 +10,7 @@ import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
 import {showDialog, alertDialog} from "../../components/dialog.mjs"
 import Toast from "../../components/toast.mjs"
-import { stylesheets } from "../../system/core.mjs"
+import { stylesheets, setPageTitle } from "../../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -33,8 +33,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>Logger setup</h1>
-
     <p>If you want to log to another instance (or forward log), set up a federation remote and choose it here:</p>
     Destination: <field-edit lookup="federation-remote" type="select" id="destination"></field-edit>
 
@@ -105,6 +103,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Logger setup")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global, stylesheets.searchresults];
     this.shadowRoot.appendChild(template.content.cloneNode(true));
