@@ -8,6 +8,7 @@ import "../../components/field-ref.mjs"
 import "../../components/context-menu.mjs"
 import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
+import "../../components/data-table.mjs"
 import {showDialog, alertDialog} from "../../components/dialog.mjs"
 import Toast from "../../components/toast.mjs"
 import { stylesheets, setPageTitle } from "../../system/core.mjs"
@@ -45,7 +46,7 @@ template.innerHTML = `
       <span slot="title">Routes</span>
       <div>
         <p>Setup which routes to log. The default is to log, so any request not matching a route, is logged. Note that if log entries are being forwarded, both this instance and the destination checks them against their respective routes.</p>
-        <table id="routes-tab">
+        <data-table><table id="routes-tab">
           <thead>
               <tr class="result">
                 <th>Idx</th>
@@ -58,7 +59,7 @@ template.innerHTML = `
           </thead>
           <tbody id="routes" class="container">
           </tbody>
-        </table>
+        </table></data-table>
         <button class="styled" id="new-route-btn">Add route</button>
       </div>
     </collapsible-card>
@@ -67,7 +68,7 @@ template.innerHTML = `
       <span slot="title">Live stream</span>
       <div>
         <p>The following is the last 15 log records stored (ie. those that conforms to the routes above):</p>
-        <table id="stream-tab">
+        <data-table><table id="stream-tab">
           <thead>
               <tr class="result">
                 <th>Timestamp</th>
@@ -80,7 +81,7 @@ template.innerHTML = `
           </thead>
           <tbody id="stream" class="container">
           </tbody>
-        </table>
+        </table></data-table>
       </div>
     </collapsible-card>
   </div>
